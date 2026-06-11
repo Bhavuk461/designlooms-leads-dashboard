@@ -455,8 +455,7 @@ function applySort() {
 function exportCSV() {
   const h=['Sr No','Business Name','Source','Category','City','Phone','Website','Rating','Reviews','Priority','Notes','Status','Google Maps URL'].join(',');
   const r=filteredData.map((s,i)=>[i+1,'"'+esc(s.name)+'"','"'+s.source+'"','"'+(s.category||'')+'"','"'+(s.city||'')+'"','"'+(s.phone||'')+'"','"'+(s.website||'')+'"',s.rating||'',s.reviews||'','"'+(s.priority||'')+'"','"'+(s.notes||'').replace(/"/g,'""')+'"','"'+(isApproached(s)?'Approached':'Not Approached')+'"','"'+(s.mapsUrl||'')+'"'].join(','));
-  const csv='﻿'+[h,...r].join('
-');
+  const csv='\ufeff'+[h,...r].join('\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
   const u=URL.createObjectURL(blob);
   const a=document.createElement('a'); a.href=u; a.download='designlooms_leads_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
